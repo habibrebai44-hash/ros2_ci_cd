@@ -15,22 +15,21 @@ steps:
       sudo apt update
       sudo apt install -y ros-jazzy-desktop
       sudo apt install python3-colcon-common-extensions
-- run: |
-   echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
-   source ~/.bashrc
-   mkdir -p ros2_ws/src/ros2_ci_cd
-   cd ros2_ws
-   colcon build
-   source install/setup.bash
-   
-- uses: actions/checkout@v3
-  with:
-    path: ros2_ws/src/ros2_ci_cd
-- run: |
-  source /opt/ros/jazzy/setup.bash
-  sudo apt install python3-rosdep
-  sudo rosdep init
-  rosdep update --include-eol-distros
-  cd ros2_ws
-  rosdep install --from-paths src -y --ignore-src
-  colcon build
+  - run: |
+     echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
+     source ~/.bashrc
+     mkdir -p ros2_ws/src/ros2_ci_cd
+     cd ros2_ws
+     colcon build
+     source install/setup.bash     
+  - uses: actions/checkout@v3
+    with:
+      path: ros2_ws/src/ros2_ci_cd
+  - run: |
+      source /opt/ros/jazzy/setup.bash
+      sudo apt install python3-rosdep
+      sudo rosdep init
+      rosdep update --include-eol-distros
+      cd ros2_ws
+      rosdep install --from-paths src -y --ignore-src
+      colcon build
